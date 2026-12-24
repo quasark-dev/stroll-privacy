@@ -1,0 +1,65 @@
+/* Colors, text and corners of the app (DESIGN.md in the `stroll` repository).
+   Everything is served from here: visitors' browsers ask no other company. */
+@font-face { font-family: Nunito; font-weight: 400; font-display: swap; src: url('fonts/Nunito-Regular.woff2') format('woff2'); }
+@font-face { font-family: Nunito; font-weight: 500; font-display: swap; src: url('fonts/Nunito-Medium.woff2') format('woff2'); }
+@font-face { font-family: Nunito; font-weight: 600; font-display: swap; src: url('fonts/Nunito-SemiBold.woff2') format('woff2'); }
+@font-face { font-family: Nunito; font-weight: 700; font-display: swap; src: url('fonts/Nunito-Bold.woff2') format('woff2'); }
+
+:root {
+  color-scheme: light dark;
+  --frame: #1e3a2b; --on-frame: #a1ceba;
+  --accent: #1e3a2b; --on-accent: #a1ceba;
+  --page: #f6f7f4; --card: #ffffff; --tint: #dcebe3;
+  --ink: #17211b; --muted: #55635b; --line: #dfe5df;
+  --danger: #b93426; --on-danger: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #a1ceba; --on-accent: #1e3a2b;
+    --page: #121613; --card: #1c211e; --tint: #24382d;
+    --ink: #e8ede9; --muted: #9aa8a0; --line: #2f3631;
+    --danger: #ff8a7d; --on-danger: #17211b;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
+body { font: 400 17px/1.6 Nunito, system-ui, sans-serif; background: var(--page); color: var(--ink); }
+a { color: var(--accent); font-weight: 600; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.bar { display: flex; justify-content: center; background: var(--frame); }
+.bar img { display: block; height: 64px; width: auto; }
+
+footer { padding: 24px 16px 40px; text-align: center; font-size: 15px; color: var(--muted); }
+
+/* The policy */
+.text { width: min(100%, 760px); margin: 0 auto; padding: 40px 20px 16px; }
+.text h1 { font-size: 34px; line-height: 1.2; color: var(--accent); }
+.text h2 { margin: 48px 0 12px; font-size: 24px; line-height: 1.25; color: var(--accent); }
+.text h3 { margin: 24px 0 4px; font-size: 18px; line-height: 1.35; }
+.text p, .text ul, .text dl { margin: 0 0 12px; }
+.text ul { padding-left: 22px; }
+.text li { margin: 4px 0; }
+.text .dates { margin: 8px 0 24px; color: var(--muted); }
+.short { padding: 20px 24px; border-radius: 16px; background: var(--tint); }
+.short h2 { margin: 0 0 8px; font-size: 20px; }
+.short ul { margin: 0; }
+.contents { margin: 28px 0 0; }
+.contents ol { columns: 2; column-gap: 32px; padding-left: 26px; }
+.contents li { break-inside: avoid; margin: 0 0 8px; }
+@media (max-width: 560px) { .contents ol { columns: 1; } }
+
+table { width: 100%; margin: 8px 0 20px; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+th, td { padding: 12px 16px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-weight: 700; }
+thead th { color: var(--muted); font-size: 14px; }
+@media (max-width: 640px) {
+  /* One block per row, each cell under its own small heading. */
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  th, td { display: block; padding: 0; border: 0; }
+  tbody th { font-size: 17px; }
+  td[data-label]::before { content: attr(data-label); display: block; margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
+}
+@media print { .bar, .contents { display: none; } body { background: #fff; color: #000; } }
