@@ -182,17 +182,13 @@
     }
     .done .lead { margin-bottom: 0; }
 
-    .spinner {
-      width: 16px; height: 16px;
-      border: 2.5px solid currentColor;
-      border-right-color: transparent;
-      border-radius: 50%;
-      animation: spin .7s linear infinite;
-      flex: none;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+    .loader * { stroke-dasharray: 1 2; animation: ring 2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+    .loader path + path { animation-name: road; }
+    @keyframes ring { 0% { stroke-dashoffset: 1.02; } 32%, 68% { stroke-dashoffset: 0; } 87%, 100% { stroke-dashoffset: -1.02; } }
+    @keyframes road { 0%, 30% { stroke-dashoffset: 1.02; } 55%, 84% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1.02; } }
+    @media (prefers-reduced-motion: reduce) { .loader * { animation: none; stroke-dasharray: none; } }
     @media (prefers-reduced-motion: reduce) {
-      .spinner { animation-duration: 2s; }
       .btn { transition: none; }
     }
 
@@ -202,6 +198,14 @@
   </style>
 </head>
 <body>
+  <!-- Stroll's logo, which draws itself while something loads. -->
+  <template id="loader">
+    <svg class="loader" viewBox="0 0 24 24" aria-hidden="true">
+      <path pathLength="1" d="M21.2 12A9.2 9.2 0 1 1 2.8 12A9.2 9.2 0 1 1 21.2 12"/>
+      <path pathLength="1" d="M15.42 3.45C18.60 1.49 21.07 4.13 18.41 5.36C14.20 7.30 9.00 8.10 8.50 11.40C8.25 13.05 9.60 13.35 10.60 13.20C12.20 12.95 13.00 12.30 14.40 12.20C15.70 12.10 16.50 12.90 16.20 14.20C15.60 16.70 11.90 18.35 7.79 20.14C5.00 21.35 3.10 20.30 4.75 17.70"/>
+    </svg>
+  </template>
+
 
   <header class="bar"><img src="../assets/stroll.svg" alt="Stroll" /></header>
 
@@ -297,9 +301,7 @@
       btn.disabled = loading;
       btn.replaceChildren();
       if (loading) {
-        const spinner = document.createElement('span');
-        spinner.className = 'spinner';
-        btn.append(spinner, label);
+        btn.append($('loader').content.cloneNode(true), label);
       } else {
         btn.textContent = label;
       }
